@@ -56,6 +56,13 @@ public class SecurityConfig {
 		
 		return http.build();
 	}
+	
+	
+//	Frontend will hit this API   "http://localhost:8080/oauth2/authorization/google"
+//	then the request reaches to our spring boot server. 
+//	then spring security automatically redirect the user to google login page,
+//	after user login to their account, google will send you the data to our server.
+//	and we will check is the user exists in db if not create user and generate the JWT token and send to frontend via URL.
 
 	@Bean
 	public CorsConfigurationSource corsConfigurationSource() {

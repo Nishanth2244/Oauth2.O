@@ -3,9 +3,9 @@ spring:
     name: Oauth2.O
 
   datasource:
-    url: ${SPRING_DATASOURCE_URL}
-    username: ${DATASOURCE_USERNAME}
-    password: ${DATASOURCE_PASSWORD}
+    url: jdbc:postgresql://ep-rough-haze-a18iashw-pooler.ap-southeast-1.aws.neon.tech:5432/neondb?sslmode=require
+    username: neondb_owner
+    password: npg_vWzZQdJ82Ppt
 
   jpa:
     properties:
@@ -29,11 +29,11 @@ spring:
               - email
         provider:
           google:
-            authorization-uri: https://accounts.google.com/o/oauth2/v2/auth
+            authorization-uri: https://accounts.google.com/o/oauth2/v2/auth?prompt=consent
             token-uri: https://oauth2.googleapis.com/token
             user-info-uri: https://www.googleapis.com/oauth2/v3/userinfo
 
 security:
   jwt:
-    secret-key: ${SECURITY_JWT_SECRET_KEY}
+    secret-key: 3cfa76ef14937c1c0ea519f8fc057a80fcd04a7420f8e8bcd0a7567c272e007b
     expiration-time: 86400000
